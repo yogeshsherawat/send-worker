@@ -14,6 +14,11 @@ the requirement-by-requirement verification in [docs/test_plan.md](docs/test_pla
 
 ## What it does
 
+**Start reading at [`src/index.ts`](src/index.ts)** — the process entry point (and the container
+`CMD`). It wires up config, metrics, the lease reaper, and signal handlers, then runs the
+claim->send loop in [`src/worker/loop.ts`](src/worker/loop.ts), which drives
+[`src/worker/claim.ts`](src/worker/claim.ts) and [`src/worker/process.ts`](src/worker/process.ts).
+
 Each worker runs the same loop: **claim a batch → mark `in_flight` → send → record outcome**,
 plus a periodic **lease reaper** and a **graceful shutdown** on `SIGTERM`/`SIGINT`.
 
