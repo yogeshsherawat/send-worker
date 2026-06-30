@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+*.log
+npm-debug.log*
+.DS_Store
+coverage/
+
+my_docs/
+
+# Corporate TLS-interception CA used only for local Docker builds behind a proxy.
+# Internal network artifact - never commit.
+corp-ca.crt
